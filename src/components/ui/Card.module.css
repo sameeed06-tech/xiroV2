@@ -1,0 +1,72 @@
+.card {
+  position: relative;
+  padding: clamp(var(--space-5), 1rem + 1vw, var(--space-8));
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.surface {
+  background: var(--surface);
+  box-shadow: var(--shadow-inset-highlight), var(--shadow-md);
+}
+
+.raised {
+  background: var(--surface-raised);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-inset-highlight), var(--shadow-lg);
+}
+
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  box-shadow: var(--shadow-inset-highlight);
+}
+
+.outline {
+  background: transparent;
+}
+
+/* Gradient hairline border using a masked pseudo-element */
+.feature {
+  background: var(--gradient-surface);
+  border-color: transparent;
+  box-shadow: var(--shadow-lg);
+}
+
+.feature::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  padding: 1px;
+  border-radius: inherit;
+  background: var(--gradient-border);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+
+[data-tone="light"] .feature {
+  background: var(--color-white);
+}
+
+.interactive {
+  transition:
+    transform var(--transition-base),
+    border-color var(--transition-base),
+    box-shadow var(--transition-base);
+}
+
+@media (hover: hover) {
+  .interactive:hover {
+    transform: translateY(-3px);
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-inset-highlight), var(--shadow-lg);
+  }
+}
+
+.interactive:focus-within {
+  border-color: var(--focus-ring);
+}

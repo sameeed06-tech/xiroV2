@@ -1,0 +1,129 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  padding-top: var(--safe-top);
+}
+
+/*
+ * Glass background on a pseudo-element: a backdrop-filter on the header itself would
+ * become the containing block for the fixed-position mobile menu and clip it.
+ */
+.header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(8, 13, 26, 0.9), rgba(8, 13, 26, 0.72));
+  backdrop-filter: saturate(180%) blur(16px);
+  -webkit-backdrop-filter: saturate(180%) blur(16px);
+}
+
+/* Aurora hairline under the header */
+.header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(101, 88, 245, 0.55) 30%, rgba(25, 200, 212, 0.45) 70%, transparent);
+  opacity: 0.7;
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .header::before {
+    background: var(--color-midnight);
+  }
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  width: 100%;
+  max-width: calc(var(--container-2xl) + 2 * var(--gutter));
+  min-height: var(--header-height);
+  margin-inline: auto;
+  padding-left: max(var(--gutter), var(--safe-left));
+  padding-right: max(var(--gutter), var(--safe-right));
+}
+
+.desktopNav {
+  display: none;
+}
+
+/* Navigation sits in a quiet pill so it reads as one group */
+.navList {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: rgba(17, 27, 50, 0.55);
+  box-shadow: var(--shadow-inset-highlight);
+}
+
+.navLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding-inline: var(--space-4);
+  border-radius: var(--radius-pill);
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  text-decoration: none;
+  transition: color var(--transition-base), background-color var(--transition-base);
+}
+
+.navLink:hover {
+  color: var(--text);
+  background: rgba(165, 180, 252, 0.08);
+}
+
+.navLink[aria-current="page"] {
+  color: var(--text);
+  background: rgba(101, 88, 245, 0.22);
+  box-shadow: inset 0 0 0 1px rgba(165, 180, 252, 0.25);
+}
+
+.navLink:focus-visible {
+  outline-offset: 1px;
+  border-radius: var(--radius-pill);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.signIn,
+.cta {
+  display: none;
+}
+
+@media (min-width: 560px) {
+  .cta {
+    display: inline-flex;
+  }
+}
+
+@media (min-width: 1024px) {
+  .inner {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+  }
+  .desktopNav {
+    display: block;
+  }
+  .actions {
+    justify-self: end;
+  }
+  .signIn {
+    display: inline-flex;
+  }
+}

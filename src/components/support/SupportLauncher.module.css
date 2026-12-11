@@ -1,0 +1,130 @@
+.root {
+  position: fixed;
+  right: calc(var(--space-4) + var(--safe-right));
+  bottom: calc(var(--space-4) + var(--safe-bottom));
+  z-index: var(--z-support);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-3);
+}
+
+.launcher {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-pill);
+  background: var(--gradient-primary);
+  color: var(--color-white);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 12px 32px -8px rgba(101, 88, 245, 0.75);
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+/* On larger screens the launcher becomes a labelled "Help" pill, so it cannot be mistaken for a menu */
+.launcherLabel {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .launcher {
+    width: auto;
+    height: 48px;
+    padding-inline: var(--space-4) var(--space-5);
+  }
+  .launcherLabel {
+    display: inline;
+  }
+}
+
+@media (hover: hover) {
+  .launcher:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.panel {
+  width: min(18rem, calc(100vw - 2 * var(--space-4) - var(--safe-left) - var(--safe-right)));
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-strong);
+  background:
+    radial-gradient(90% 60% at 100% 0%, rgba(25, 200, 212, 0.12), transparent 70%),
+    var(--color-navy);
+  box-shadow: var(--shadow-lg);
+  animation: rise var(--duration-base) var(--ease-out);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.title {
+  font-family: var(--font-heading);
+  font-weight: var(--weight-bold);
+  font-size: var(--text-lg);
+}
+
+.text {
+  margin-top: var(--space-1);
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}
+
+.options {
+  display: grid;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 48px;
+  padding-inline: var(--space-4);
+  border-radius: var(--radius-md);
+  color: var(--color-white);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  text-align: left;
+  text-decoration: none;
+}
+
+.option:hover {
+  color: var(--color-white);
+  filter: brightness(1.1);
+}
+
+.chat {
+  background: var(--color-indigo);
+}
+
+/* WhatsApp green darkened for 5.3:1 contrast with white text */
+.whatsapp {
+  background: var(--color-whatsapp);
+}
+
+.spinner {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: var(--color-white);
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

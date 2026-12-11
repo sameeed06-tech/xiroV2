@@ -1,0 +1,11 @@
+.container {
+  width: 100%;
+  margin-inline: auto;
+  padding-left: max(var(--gutter), var(--safe-left));
+  padding-right: max(var(--gutter), var(--safe-right));
+}
+
+.md { max-width: calc(var(--container-md) + 2 * var(--gutter)); }
+.lg { max-width: calc(var(--container-lg) + 2 * var(--gutter)); }
+.xl { max-width: calc(var(--container-xl) + 2 * var(--gutter)); }
+.xxl { max-width: calc(var(--container-2xl) + 2 * var(--gutter)); }

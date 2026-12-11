@@ -1,0 +1,112 @@
+.field {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.label {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--text);
+}
+
+.optional {
+  font-weight: var(--weight-regular);
+  color: var(--text-muted);
+}
+
+.hint,
+.error {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+.error {
+  color: var(--danger);
+}
+
+.control {
+  width: 100%;
+  min-height: var(--field-height);
+  padding: 0 var(--space-4);
+  border: 1px solid var(--field-border);
+  border-radius: var(--radius-md);
+  background: var(--field-bg);
+  color: var(--text);
+  font-size: max(1rem, 16px); /* 16px+ stops iOS zooming into the field */
+  line-height: 1.4;
+  box-shadow: var(--shadow-inset-highlight);
+  transition: border-color var(--transition-base), box-shadow var(--transition-base);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.control::placeholder {
+  color: var(--field-placeholder);
+  opacity: 1;
+}
+
+.control:hover,
+.control[data-state="hover"] {
+  border-color: var(--field-border-hover);
+}
+
+.control:focus-visible,
+.control:focus,
+.control[data-state="focus"] {
+  outline: none;
+  border-color: var(--focus-ring);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus-ring) 30%, transparent);
+}
+
+.control:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+[data-invalid="true"] .control {
+  border-color: var(--danger);
+}
+
+.textarea {
+  min-height: 7.5rem;
+  padding-block: var(--space-3);
+  resize: vertical;
+}
+
+.selectWrap {
+  position: relative;
+}
+
+.select {
+  padding-right: var(--space-10);
+  cursor: pointer;
+}
+
+.selectIcon {
+  position: absolute;
+  right: var(--space-4);
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--tap-target);
+  font-size: var(--text-sm);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.checkbox,
+.radio {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--color-indigo);
+  cursor: pointer;
+}

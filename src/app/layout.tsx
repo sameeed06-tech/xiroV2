@@ -1,75 +1,61 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Sora } from "next/font/google";
-import { Header } from "@/components/layout/Header";
+import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import { Footer } from "@/components/layout/Footer";
+import { Header } from "@/components/layout/Header";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { SupportLauncher } from "@/components/support/SupportLauncher";
-import { site } from "@/lib/site";
+import { organizationJsonLd, websiteJsonLd } from "@/lib/seo";
+import { siteConfig } from "@/lib/site";
 import "./globals.css";
 
-const inter = Inter({ variable: "--font-inter", subsets: ["latin"], display: "swap" });
-const sora = Sora({ variable: "--font-sora", subsets: ["latin"], display: "swap" });
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-jakarta",
+  display: "swap",
+  weight: ["500", "600", "700", "800"],
+});
 
 export const metadata: Metadata = {
-  metadataBase: new URL(site.url),
-  title: {
-    default: "Xirotv | Live UK TV, catch-up and cloud recording",
-    template: "%s | Xirotv",
-  },
-  description: site.description,
+  metadataBase: new URL(siteConfig.url),
+  title: { default: siteConfig.defaultTitle, template: siteConfig.titleTemplate },
+  description: siteConfig.defaultDescription,
+  applicationName: siteConfig.name,
+  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
-    siteName: site.name,
-    locale: "en_GB",
+    siteName: siteConfig.name,
+    locale: siteConfig.locale,
+    url: "/",
+    title: siteConfig.defaultTitle,
+    description: siteConfig.defaultDescription,
   },
   twitter: { card: "summary_large_image" },
-  alternates: { canonical: "/" },
+  formatDetection: { telephone: false, email: false, address: false },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0b1020",
-};
-
-const orgJsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": `${site.url}/#org`,
-      name: site.name,
-      url: site.url,
-      logo: `${site.url}/icon.png`,
-    },
-    {
-      "@type": "WebSite",
-      "@id": `${site.url}/#website`,
-      url: site.url,
-      name: site.name,
-      publisher: { "@id": `${site.url}/#org` },
-      inLanguage: "en-GB",
-    },
-  ],
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover", // enables env(safe-area-inset-*) on notched devices
+  themeColor: "#080d1a",
+  colorScheme: "dark",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-GB" className={`${inter.variable} ${sora.variable} h-full antialiased`}>
-      <body className="flex min-h-full flex-col font-sans">
-        <a
-          href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-primary focus:px-4 focus:py-2"
-        >
+    <html lang={siteConfig.language} className={`${inter.variable} ${jakarta.variable}`}>
+      <body>
+        <a href="#main" className="skip-link">
           Skip to content
         </a>
         <Header />
-        <main id="main" className="flex-1">
+        <main id="main" tabIndex={-1}>
           {children}
         </main>
         <Footer />
         <SupportLauncher />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
-        />
+        <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
       </body>
     </html>
   );

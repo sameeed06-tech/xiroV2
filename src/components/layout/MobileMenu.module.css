@@ -1,0 +1,108 @@
+.root {
+  display: contents;
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--tap-target);
+  height: var(--tap-target);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: rgba(17, 27, 50, 0.55);
+  color: var(--text);
+  transition: background-color var(--transition-base), border-color var(--transition-base);
+}
+
+.toggle:hover,
+.toggle[aria-expanded="true"] {
+  background: rgba(101, 88, 245, 0.18);
+  border-color: var(--border-strong);
+}
+
+/* Three-bar icon that morphs into a cross */
+.bars {
+  position: relative;
+  width: 18px;
+  height: 12px;
+}
+
+.bars span {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: transform var(--transition-base), opacity var(--duration-fast), top var(--transition-base);
+}
+
+.bars span:nth-child(1) { top: 0; }
+.bars span:nth-child(2) { top: 5px; width: 70%; left: 30%; }
+.bars span:nth-child(3) { top: 10px; }
+
+.bars[data-open="true"] span:nth-child(1) { top: 5px; transform: rotate(45deg); }
+.bars[data-open="true"] span:nth-child(2) { opacity: 0; }
+.bars[data-open="true"] span:nth-child(3) { top: 5px; transform: rotate(-45deg); }
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  top: calc(var(--header-height) + var(--safe-top));
+  z-index: var(--z-menu);
+  background: rgba(3, 6, 15, 0.65);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition-base);
+}
+
+.backdrop[data-open="true"] {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: calc(var(--header-height) + var(--safe-top));
+  z-index: calc(var(--z-menu) + 1);
+  /* dvh keeps the sheet inside the visible area when browser toolbars show or hide */
+  max-height: calc(100vh - var(--header-height) - var(--safe-top));
+  max-height: calc(100dvh - var(--header-height) - var(--safe-top));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: var(--space-4) max(var(--gutter), var(--safe-right)) calc(var(--space-6) + var(--safe-bottom))
+    max(var(--gutter), var(--safe-left));
+  background:
+    radial-gradient(80% 50% at 100% 0%, rgba(25, 200, 212, 0.1), transparent 70%),
+    radial-gradient(80% 50% at 0% 0%, rgba(101, 88, 245, 0.16), transparent 70%),
+    var(--color-midnight);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow-lg);
+}
+
+.sheet[hidden] {
+  display: none;
+}
+
+.sheet[data-open="true"] {
+  animation: sheet-in var(--duration-base) var(--ease-out);
+}
+
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+@media (min-width: 1024px) {
+  .toggle,
+  .backdrop,
+  .sheet {
+    display: none;
+  }
+}

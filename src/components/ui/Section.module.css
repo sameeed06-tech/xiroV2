@@ -1,0 +1,59 @@
+.section {
+  position: relative;
+  background: var(--bg);
+  color: var(--text);
+  isolation: isolate;
+  overflow: hidden; /* keep lighting layers from causing horizontal scroll */
+}
+
+.sm { padding-block: calc(var(--space-section) * 0.6); }
+.md { padding-block: var(--space-section); }
+.lg { padding-block: calc(var(--space-section) * 1.35); }
+
+/* Decorative lighting layer (its own element, so it never conflicts with the edge fade) */
+.lighting {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+}
+
+.soft { background: var(--gradient-aurora-soft); }
+[data-tone="light"] .soft { background: var(--gradient-light-section); }
+
+.hero,
+.grid { background: var(--gradient-hero-light); }
+
+.grid::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--grid-lines);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 30%, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 30%, transparent 75%);
+}
+
+/* Bottom-edge fade into the next section's background */
+.fade-light,
+.fade-dark,
+.fade-navy {
+  padding-bottom: calc(var(--space-section) + var(--space-12));
+}
+
+.fade-light::after,
+.fade-dark::after,
+.fade-navy::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--space-24);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.fade-light::after { background: linear-gradient(180deg, transparent, var(--color-soft-white)); }
+.fade-dark::after { background: linear-gradient(180deg, transparent, var(--color-midnight)); }
+.fade-navy::after { background: linear-gradient(180deg, transparent, var(--color-navy)); }

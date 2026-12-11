@@ -3,8 +3,9 @@ export const site = {
   url: "https://www.xirotv.co.uk",
   description:
     "Licensed live TV, catch-up and cloud recording for the UK, plus a daily guide to what's on and where to watch.",
-  whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "",
-  tidioKey: process.env.NEXT_PUBLIC_TIDIO_KEY ?? "",
+  // Public values: both appear in the page HTML anyway. Override per environment if needed.
+  whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "447575850577",
+  tidioKey: process.env.NEXT_PUBLIC_TIDIO_KEY || "n8sols0iazvjk7ax7bjedfqdkakrvjxw",
 };
 
 export const mainNav = [

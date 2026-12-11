@@ -1,0 +1,98 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--tap-target);
+  padding: 0 var(--space-6);
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-weight: var(--weight-semibold);
+  font-size: var(--text-base);
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  transition:
+    background-color var(--transition-base),
+    border-color var(--transition-base),
+    color var(--transition-base),
+    box-shadow var(--transition-base),
+    transform var(--duration-fast) var(--ease-out);
+}
+
+.button:active {
+  transform: translateY(1px) scale(0.99);
+}
+
+.button:disabled,
+.button[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.md {
+  min-height: var(--tap-target);
+  padding-inline: var(--space-5);
+  font-size: var(--text-sm);
+}
+
+.lg {
+  min-height: 52px;
+  padding-inline: var(--space-8);
+  font-size: var(--text-base);
+}
+
+.fullWidth {
+  width: 100%;
+}
+
+.icon {
+  display: inline-flex;
+}
+
+/* Primary: indigo, white text 4.9:1 */
+.primary {
+  background: var(--color-indigo);
+  color: var(--color-white);
+  box-shadow: var(--shadow-glow);
+}
+
+.primary:hover {
+  background: var(--color-indigo-strong);
+  color: var(--color-white);
+}
+
+/* Secondary: outlined, follows section tone */
+.secondary {
+  background: transparent;
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+
+.secondary:hover {
+  color: var(--text);
+  border-color: var(--text-accent);
+  background: color-mix(in srgb, var(--text-accent) 10%, transparent);
+}
+
+/* Ghost: text-style action */
+.ghost {
+  background: transparent;
+  color: var(--text-muted);
+  padding-inline: var(--space-3);
+}
+
+.ghost:hover {
+  color: var(--text);
+}
+
+@media (hover: none) {
+  .primary:hover {
+    background: var(--color-indigo);
+  }
+}

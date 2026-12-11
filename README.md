@@ -1,24 +1,19 @@
-# Xirotv web
+# XiroTV web
 
-Marketing site, guide hub and account area for xirotv.co.uk, built with Next.js (App Router), TypeScript and Tailwind CSS.
+Website for [xirotv.co.uk](https://xirotv.co.uk): Next.js (App Router), React, TypeScript (strict) and CSS Modules.
 
-The plan this build follows (sitemap, templates, SEO, design) is in the project's "Xirotv website analysis and plan" doc.
+Project rules, design system and workflow: see [CLAUDE.md](./CLAUDE.md).
 
-## Getting started
+## Development
 
 ```bash
 npm install
-cp .env.example .env.local   # add Tidio key and WhatsApp number
-npm run dev
+npm run dev          # http://localhost:3000
+npx tsc --noEmit     # type check
+npm run lint         # ESLint
+npm run build        # production build
 ```
 
-## Design tokens
+Optional environment overrides (see `.env.example`): `NEXT_PUBLIC_TIDIO_KEY`, `NEXT_PUBLIC_WHATSAPP_NUMBER`.
 
-The "Midnight Pitch" palette lives in `src/app/globals.css` and is exposed as Tailwind colours:
-`bg`, `surface`, `surface-2`, `border`, `primary`, `primary-glow` (decorative only), `accent`, `text`, `muted`, `live`.
-Fonts: Sora for headings (`font-display`), Inter for body text.
-
-## Support
-
-`SupportLauncher` shows WhatsApp and Tidio live chat. The Tidio script loads only after a visitor opens chat,
-so it never affects page speed.
+The internal design-system preview is at `/design-preview` (not indexed, not in the sitemap).

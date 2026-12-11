@@ -1,0 +1,32 @@
+.hero {
+  min-height: calc(70vh - var(--header-height));
+  min-height: calc(70dvh - var(--header-height));
+  display: grid;
+  align-content: center;
+}
+
+.eyebrow {
+  color: var(--text-accent);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.title {
+  margin-top: var(--space-4);
+  max-width: 18ch;
+}
+
+.lead {
+  margin-top: var(--space-5);
+  color: var(--text-muted);
+  font-size: var(--text-lg);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-8);
+}

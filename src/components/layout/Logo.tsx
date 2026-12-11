@@ -1,21 +1,22 @@
 import Link from "next/link";
+import styles from "./Logo.module.css";
 
-export function Logo() {
+/** Text-based XiroTV wordmark with a simple mark. Placeholder until a final logo is supplied. */
+export function Logo({ className }: { className?: string }) {
   return (
-    <Link href="/" className="flex items-center gap-2" aria-label="Xirotv home">
-      <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+    <Link href="/" className={[styles.logo, className].filter(Boolean).join(" ")} aria-label="XiroTV home">
+      <svg className={styles.mark} viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false">
         <defs>
-          <linearGradient id="logo-g" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="var(--primary-glow)" />
-            <stop offset="1" stopColor="var(--accent)" />
+          <linearGradient id="xirotv-mark" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="var(--color-indigo)" />
+            <stop offset="1" stopColor="var(--color-cyan)" />
           </linearGradient>
         </defs>
-        <rect x="2" y="5" width="28" height="20" rx="5" fill="url(#logo-g)" />
-        <path d="M13 10.5v9l7.5-4.5z" fill="var(--bg)" />
-        <rect x="10" y="27" width="12" height="2" rx="1" fill="var(--muted)" />
+        <rect x="1" y="1" width="30" height="30" rx="9" fill="url(#xirotv-mark)" />
+        <path d="M10 10l12 12M22 10L10 22" stroke="var(--color-soft-white)" strokeWidth="3" strokeLinecap="round" />
       </svg>
-      <span className="font-display text-xl font-semibold tracking-tight">
-        Xiro<span className="text-accent">tv</span>
+      <span className={styles.word}>
+        Xiro<span className={styles.tv}>TV</span>
       </span>
     </Link>
   );

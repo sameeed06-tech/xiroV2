@@ -1,0 +1,23 @@
+.section {
+  position: relative;
+  background: var(--bg);
+  color: var(--text);
+  isolation: isolate;
+}
+
+.md {
+  padding-block: var(--space-section);
+}
+
+.sm {
+  padding-block: calc(var(--space-section) * 0.6);
+}
+
+.aurora::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--gradient-aurora-soft);
+  pointer-events: none;
+}

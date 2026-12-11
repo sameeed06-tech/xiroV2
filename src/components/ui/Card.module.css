@@ -1,0 +1,41 @@
+.card {
+  position: relative;
+  padding: clamp(var(--space-5), 1rem + 1vw, var(--space-8));
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.surface {
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+}
+
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+}
+
+.outline {
+  background: transparent;
+}
+
+.interactive {
+  transition:
+    transform var(--transition-base),
+    border-color var(--transition-base),
+    box-shadow var(--transition-base);
+}
+
+@media (hover: hover) {
+  .interactive:hover {
+    transform: translateY(-3px);
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-lg);
+  }
+}
+
+.interactive:focus-within {
+  border-color: var(--focus-ring);
+}

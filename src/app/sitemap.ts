@@ -1,8 +1,17 @@
 import type { MetadataRoute } from "next";
-import { site } from "@/lib/site";
+import { publicRoutes } from "@/lib/routes";
+import { absoluteUrl } from "@/lib/seo";
 
-// Static pages only for now. Fixtures, TV guide, devices and help get their own
-// generated sitemaps once their data sources are connected, each with a real lastModified.
+/**
+ * Sitemap built from the public route registry (src/lib/routes.ts).
+ * Dynamic sections (channels, TV guide, devices, help) will add their own entries
+ * once their data exists. Internal routes are never listed.
+ */
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [{ url: `${site.url}/` }];
+  return publicRoutes.map((route) => ({
+    url: absoluteUrl(route.path),
+    ...(route.lastModified ? { lastModified: route.lastModified } : {}),
+    ...(route.changeFrequency ? { changeFrequency: route.changeFrequency } : {}),
+    ...(route.priority !== undefined ? { priority: route.priority } : {}),
+  }));
 }

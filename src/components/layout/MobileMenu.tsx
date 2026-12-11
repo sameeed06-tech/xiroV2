@@ -2,18 +2,16 @@
 
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
-import { Button } from "@/components/ui/Button";
 import type { NavItem } from "@/lib/site";
-import { NavLink } from "./NavLink";
+import { MobileMenuPanel } from "./MobileMenuPanel";
 import styles from "./MobileMenu.module.css";
 
 type MobileMenuProps = { items: NavItem[]; cta: NavItem };
 
 /**
- * Accessible mobile navigation drawer.
- * Closes on Escape, on route change and on backdrop tap; locks page scroll while open;
- * returns focus to the toggle. Works without hover, suitable for touch and WebViews.
+ * Accessible mobile navigation drawer (below 1024px).
+ * Closes on Escape, route change, backdrop tap or resize to desktop; traps focus and locks
+ * page scroll while open; returns focus to the toggle. No hover needed, so it suits touch and WebViews.
  */
 export function MobileMenu({ items, cta }: MobileMenuProps) {
   const [open, setOpen] = useState(false);
@@ -28,7 +26,6 @@ export function MobileMenu({ items, cta }: MobileMenuProps) {
     if (restoreFocus) toggleRef.current?.focus();
   }, []);
 
-  // Close when the route changes (e.g. after tapping a link).
   useEffect(() => {
     if (lastPath.current !== pathname) {
       lastPath.current = pathname;
@@ -41,14 +38,11 @@ export function MobileMenu({ items, cta }: MobileMenuProps) {
     const { style } = document.documentElement;
     const previous = style.overflow;
     style.overflow = "hidden";
-
-    const firstLink = panelRef.current?.querySelector<HTMLElement>("a, button");
-    firstLink?.focus();
+    panelRef.current?.querySelector<HTMLElement>("a, button")?.focus();
 
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") close();
       if (e.key === "Tab" && panelRef.current) {
-        // Keep focus inside the open menu.
         const focusables = Array.from(
           panelRef.current.querySelectorAll<HTMLElement>("a[href], button:not([disabled])"),
         );
@@ -64,15 +58,14 @@ export function MobileMenu({ items, cta }: MobileMenuProps) {
         }
       }
     };
-    const onResize = () => {
-      if (window.matchMedia("(min-width: 1024px)").matches) close(false);
-    };
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const onChange = () => desktop.matches && close(false);
     document.addEventListener("keydown", onKey);
-    window.addEventListener("resize", onResize);
+    desktop.addEventListener("change", onChange);
     return () => {
       style.overflow = previous;
       document.removeEventListener("keydown", onKey);
-      window.removeEventListener("resize", onResize);
+      desktop.removeEventListener("change", onChange);
     };
   }, [open, close]);
 
@@ -87,7 +80,11 @@ export function MobileMenu({ items, cta }: MobileMenuProps) {
         aria-label={open ? "Close menu" : "Open menu"}
         onClick={() => (open ? close() : setOpen(true))}
       >
-        {open ? <X size={24} aria-hidden="true" /> : <Menu size={24} aria-hidden="true" />}
+        <span className={styles.bars} data-open={open} aria-hidden="true">
+          <span />
+          <span />
+          <span />
+        </span>
       </button>
 
       <div className={styles.backdrop} data-open={open} onClick={() => close(false)} aria-hidden="true" />
@@ -95,32 +92,14 @@ export function MobileMenu({ items, cta }: MobileMenuProps) {
       <div
         ref={panelRef}
         id={panelId}
-        className={styles.panel}
+        className={styles.sheet}
         data-open={open}
         hidden={!open}
         role="dialog"
         aria-modal="true"
         aria-label="Site menu"
       >
-        <nav aria-label="Mobile">
-          <ul role="list" className={styles.list}>
-            {items.map((item) => (
-              <li key={item.href}>
-                <NavLink href={item.href} className={styles.link} onNavigate={() => close(false)}>
-                  {item.label}
-                </NavLink>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <div className={styles.footer}>
-          <Button href={cta.href} size="lg" fullWidth onClick={() => close(false)}>
-            {cta.label}
-          </Button>
-          <Button href="/account" variant="secondary" size="lg" fullWidth onClick={() => close(false)}>
-            Sign in
-          </Button>
-        </div>
+        <MobileMenuPanel items={items} cta={cta} onNavigate={() => close(false)} />
       </div>
     </div>
   );

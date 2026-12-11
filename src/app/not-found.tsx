@@ -10,11 +10,10 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <Section aurora containerSize="md" labelledBy="nf-title">
-      <h1 id="nf-title">Page not found</h1>
-      <p className={styles.text}>
-        This page doesn&apos;t exist yet, or it has moved.
-      </p>
+    <Section lighting="hero" spacing="lg" containerSize="md" labelledBy="nf-title">
+      <p className={styles.code}>404</p>
+      <h1 id="nf-title">This page isn&apos;t available yet</h1>
+      <p className={styles.text}>It may still be in development, or the link may have changed.</p>
       <div className={styles.actions}>
         <Button href="/" size="lg">
           Back to home

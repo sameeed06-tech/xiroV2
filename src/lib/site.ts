@@ -12,7 +12,7 @@ export const siteConfig = {
   titleTemplate: "%s | XiroTV",
   // TODO(business): confirm final default description.
   defaultDescription:
-    "XiroTV is a UK streaming TV service with live channels, catch-up and in-app recording on the devices you already use.",
+    "XiroTV is a streaming TV service for the UK. Our new website is in development.",
   // TODO(business): registered company name, number and address once supplied.
   legalName: "[Company legal name to be confirmed]",
   copyrightYear: 2026,

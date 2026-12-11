@@ -73,7 +73,7 @@ Premium entertainment-technology look. Avoid generic IPTV templates and ordinary
 | Supporting | Amber | #FFB454 | `--color-amber` |
 
 - **All design values live in `src/styles/tokens.css`.** Components use semantic tokens (`--bg`, `--surface`, `--text`, `--text-muted`, `--border`, `--link`, ...), never raw hex values.
-- Sections switch tone with `<Section tone="dark | navy | light">`, which sets `data-tone` and swaps the semantic tokens. Dark: midnight background, navy surfaces, subtle indigo/cyan gradients, soft white text. Light: soft white background, white cards, navy text, restrained indigo/cyan accents.
+- Sections switch tone with `<Section tone="dark | navy | light">`, which sets `data-tone` and swaps the semantic tokens. Optional `lighting="none | soft | hero | grid"` adds a background glow layer, `fadeTo` blends into the next section, `spacing="sm | md | lg"`. Stacking: header 40, support launcher 45, mobile menu 50. Dark: midnight background, navy surfaces, subtle indigo/cyan gradients, soft white text. Light: soft white background, white cards, navy text, restrained indigo/cyan accents.
 - Use gradients, glass, borders, shadows and glow sparingly. Not every section should be colourful.
 - Typography: **Plus Jakarta Sans** for headings (`--font-heading`), **Inter** for body, navigation and UI (`--font-body`), both via `next/font`. Fluid type scale tokens `--text-*`.
 - Custom SVG illustrations and device mockups where useful; consistent spacing and hierarchy; elegant buttons and states; subtle transitions.
@@ -133,10 +133,12 @@ src/
   app/                 routes (App Router), globals.css, robots.ts, sitemap.ts
     design-preview/    internal design-system preview (noindex, not in sitemap)
   components/
-    layout/            Header, MobileMenu, NavLink, Logo, Footer
-    ui/                Button, Container, Section, Card
+    brand/             LogoMark (SVG, needs unique idPrefix), Logo (mark + wordmark)
+    layout/            Header, MobileMenu, MobileMenuPanel, NavLink, Footer
+    ui/                Button (primary/secondary/outline/ghost), Container, Section, Card, Form
+    illustrations/     original SVG illustrations (ScreenMockup)
     seo/               JsonLd
-    support/           SupportLauncher (Tidio + WhatsApp)
+    support/           SupportLauncher (Tidio + WhatsApp), ChatButton, chatEvents (openLiveChat)
   lib/                 site.ts (config, nav), routes.ts (sitemap registry), seo.ts (metadata, schema)
   styles/tokens.css    design tokens
 ```

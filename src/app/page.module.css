@@ -1,25 +1,50 @@
 .hero {
-  min-height: calc(70vh - var(--header-height));
-  min-height: calc(70dvh - var(--header-height));
+  min-height: calc(100vh - var(--header-height) - var(--safe-top));
+  min-height: calc(100svh - var(--header-height) - var(--safe-top));
   display: grid;
-  align-content: center;
+  align-items: center;
 }
 
-.eyebrow {
-  color: var(--text-accent);
-  font-size: var(--text-sm);
+.layout {
+  display: grid;
+  gap: var(--space-12);
+  align-items: center;
+}
+
+.copy {
+  max-width: 40rem;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-3) var(--space-1) var(--space-2);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  background: rgba(17, 27, 50, 0.7);
+  color: var(--color-lavender);
+  font-size: var(--text-xs);
   font-weight: var(--weight-semibold);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-emerald);
+  box-shadow: 0 0 0 4px rgba(36, 209, 140, 0.18);
 }
 
 .title {
-  margin-top: var(--space-4);
-  max-width: 18ch;
+  margin-top: var(--space-6);
+  font-size: var(--text-display);
+  font-weight: 800;
 }
 
 .lead {
-  margin-top: var(--space-5);
+  margin-top: var(--space-6);
   color: var(--text-muted);
   font-size: var(--text-lg);
 }
@@ -28,5 +53,54 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-3);
-  margin-top: var(--space-8);
+  margin-top: var(--space-10);
+}
+
+/* Matches Button "outline" at size lg; a separate element because it must be a client button */
+.chatBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 52px;
+  padding-inline: var(--space-8);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  color: var(--text);
+  font-weight: var(--weight-semibold);
+  transition: border-color var(--transition-base), background-color var(--transition-base);
+}
+
+.chatBtn:hover {
+  border-color: var(--text-accent);
+  background: color-mix(in srgb, var(--text-accent) 9%, transparent);
+}
+
+.chatBtn:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.visual {
+  position: relative;
+}
+
+.mockup {
+  width: 100%;
+  height: auto;
+  max-width: 640px;
+  margin-inline: auto;
+}
+
+@media (max-width: 479px) {
+  .actions > * {
+    width: 100%;
+  }
+}
+
+@media (min-width: 1024px) {
+  .layout {
+    grid-template-columns: 1.05fr 1fr;
+    gap: var(--space-16);
+  }
 }

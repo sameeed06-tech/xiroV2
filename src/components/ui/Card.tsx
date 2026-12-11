@@ -3,7 +3,8 @@ import styles from "./Card.module.css";
 
 type CardProps = {
   as?: ElementType;
-  variant?: "surface" | "glass" | "outline";
+  /** surface: default panel · raised: lifted panel · glass: translucent over lighting · outline: border only · feature: gradient border highlight */
+  variant?: "surface" | "raised" | "glass" | "outline" | "feature";
   interactive?: boolean;
   className?: string;
   children: ReactNode;

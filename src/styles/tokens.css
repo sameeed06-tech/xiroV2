@@ -45,19 +45,39 @@
   --success: var(--color-emerald);
   --warning: var(--color-amber);
 
+  /* Form controls */
+  --field-bg: rgba(8, 13, 26, 0.6);
+  --field-border: var(--color-line-dark-strong);
+  --field-border-hover: rgba(165, 180, 252, 0.45);
+  --field-placeholder: #7b87a8;      /* 4.8:1 on navy, 5.4:1 on midnight */
+  --field-height: 48px;
+  --danger: #ff7a8a;                 /* error text on dark, 7.6:1 on midnight */
+
   /* Gradients */
   --gradient-aurora: linear-gradient(135deg, var(--color-indigo) 0%, var(--color-cyan) 100%);
   --gradient-aurora-soft: radial-gradient(60% 60% at 20% 0%, rgba(101, 88, 245, 0.28) 0%, transparent 70%),
     radial-gradient(50% 50% at 90% 10%, rgba(25, 200, 212, 0.18) 0%, transparent 70%);
   --gradient-surface: linear-gradient(180deg, rgba(24, 36, 63, 0.9) 0%, rgba(17, 27, 50, 0.9) 100%);
   --gradient-text: linear-gradient(90deg, var(--color-lavender) 0%, var(--color-cyan) 100%);
+  --gradient-primary: linear-gradient(135deg, var(--color-indigo) 0%, #5446e8 100%); /* white text 4.9:1 or better */
+  --gradient-border: linear-gradient(135deg, rgba(165, 180, 252, 0.55), rgba(25, 200, 212, 0.25) 40%, rgba(165, 180, 252, 0.08));
+  /* Hero lighting: indigo key light top-left, cyan rim light top-right, soft floor glow */
+  --gradient-hero-light: radial-gradient(70% 55% at 15% -5%, rgba(101, 88, 245, 0.42) 0%, transparent 60%),
+    radial-gradient(45% 45% at 95% 0%, rgba(25, 200, 212, 0.26) 0%, transparent 65%),
+    radial-gradient(60% 40% at 50% 110%, rgba(101, 88, 245, 0.18) 0%, transparent 70%);
+  --gradient-light-section: radial-gradient(60% 80% at 100% 0%, rgba(25, 200, 212, 0.08) 0%, transparent 60%),
+    radial-gradient(50% 70% at 0% 100%, rgba(101, 88, 245, 0.07) 0%, transparent 60%);
+  --grid-lines: linear-gradient(rgba(165, 180, 252, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(165, 180, 252, 0.05) 1px, transparent 1px);
 
   /* Shadows */
   --shadow-sm: 0 1px 2px rgba(3, 6, 15, 0.4);
   --shadow-md: 0 8px 24px -8px rgba(3, 6, 15, 0.6);
   --shadow-lg: 0 24px 48px -16px rgba(3, 6, 15, 0.7);
   --shadow-glow: 0 0 0 1px rgba(101, 88, 245, 0.4), 0 10px 30px -10px rgba(101, 88, 245, 0.65);
-  --shadow-light-md: 0 8px 24px -12px rgba(17, 27, 50, 0.18);
+  --shadow-light-md: 0 1px 2px rgba(17, 27, 50, 0.06), 0 12px 32px -12px rgba(17, 27, 50, 0.16);
+  --shadow-light-lg: 0 2px 4px rgba(17, 27, 50, 0.06), 0 24px 48px -16px rgba(17, 27, 50, 0.22);
+  --shadow-inset-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.06);
 
   /* Glass */
   --glass-bg: rgba(17, 27, 50, 0.72);
@@ -123,13 +143,13 @@
   --container-lg: 72rem;
   --container-xl: 80rem;
   --container-2xl: 90rem;
-  --header-height: 4.25rem;
+  --header-height: 4.5rem;
   --tap-target: 44px;
 
   /* Layers */
   --z-header: 40;
   --z-menu: 50;
-  --z-support: 60;
+  --z-support: 45; /* above the header, below the open mobile menu */
 
   /* Safe areas (notches, home indicators, WebViews) */
   --safe-top: env(safe-area-inset-top, 0px);
@@ -153,6 +173,13 @@
   --focus-ring: var(--color-indigo-strong);
   --shadow-md: var(--shadow-light-md);
   --glass-bg: rgba(255, 255, 255, 0.72);
+  --shadow-lg: var(--shadow-light-lg);
+  --shadow-inset-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --field-bg: var(--color-white);
+  --field-border: #c5cce3;
+  --field-border-hover: #9aa6c7;
+  --field-placeholder: #6b7591;      /* 4.7:1 on white */
+  --danger: #c2334a;                 /* 5.4:1 on white */
   color-scheme: light;
 }
 

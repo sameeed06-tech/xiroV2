@@ -1,16 +1,16 @@
+import { Logo } from "@/components/brand/Logo";
 import { Button } from "@/components/ui/Button";
-import { Container } from "@/components/ui/Container";
 import { primaryCta, primaryNav } from "@/lib/site";
-import { Logo } from "./Logo";
 import { MobileMenu } from "./MobileMenu";
 import { NavLink } from "./NavLink";
 import styles from "./Header.module.css";
 
+/** Site header: logo, centred primary navigation, account actions and the mobile menu (below 1024px). */
 export function Header() {
   return (
     <header className={styles.header}>
-      <Container className={styles.inner}>
-        <Logo />
+      <div className={styles.inner}>
+        <Logo idPrefix="hdr" />
         <nav aria-label="Main" className={styles.desktopNav}>
           <ul role="list" className={styles.navList}>
             {primaryNav.map((item) => (
@@ -32,7 +32,7 @@ export function Header() {
           </Button>
           <MobileMenu items={primaryNav} cta={primaryCta} />
         </div>
-      </Container>
+      </div>
     </header>
   );
 }

@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { MessageCircle, X } from "lucide-react";
 import { siteConfig, whatsappHref } from "@/lib/site";
+import { OPEN_CHAT_EVENT } from "./chatEvents";
 import styles from "./SupportLauncher.module.css";
 
 declare global {
@@ -64,6 +65,12 @@ export function SupportLauncher() {
     document.body.appendChild(script);
   }, [tidioKey]);
 
+  // Other components (mobile menu, footer) open chat through a window event.
+  useEffect(() => {
+    window.addEventListener(OPEN_CHAT_EVENT, openChat);
+    return () => window.removeEventListener(OPEN_CHAT_EVENT, openChat);
+  }, [openChat]);
+
   if (!tidioKey && !wa) return null;
 
   return (
@@ -92,16 +99,19 @@ export function SupportLauncher() {
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-controls="support-panel"
-        aria-label={open ? "Close support options" : "Contact support"}
+        aria-label={open ? "Close support options" : "Help: contact support"}
         className={styles.launcher}
       >
         {loading ? (
           <span className={styles.spinner} aria-hidden="true" />
         ) : open ? (
-          <X size={24} aria-hidden="true" />
+          <X size={22} aria-hidden="true" />
         ) : (
-          <MessageCircle size={24} aria-hidden="true" />
+          <MessageCircle size={22} aria-hidden="true" />
         )}
+        <span className={styles.launcherLabel} aria-hidden="true">
+          {open ? "Close" : "Help"}
+        </span>
       </button>
     </div>
   );

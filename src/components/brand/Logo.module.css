@@ -1,0 +1,52 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  min-height: var(--tap-target);
+  color: var(--text);
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+}
+
+.logo:hover {
+  color: var(--text);
+}
+
+.mark {
+  flex-shrink: 0;
+  filter: drop-shadow(0 6px 14px rgba(101, 88, 245, 0.35));
+  transition: transform var(--transition-base);
+}
+
+@media (hover: hover) {
+  a.logo:hover .mark {
+    transform: translateY(-1px) rotate(-4deg);
+  }
+}
+
+.word {
+  font-family: var(--font-heading);
+  font-weight: var(--weight-bold);
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+
+.tv {
+  margin-left: 0.04em;
+  font-weight: 800;
+  background: var(--gradient-aurora);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+[data-tone="light"] .tv {
+  /* Deeper gradient keeps "TV" legible on soft white */
+  background: linear-gradient(135deg, var(--color-indigo-strong), var(--color-cyan-deep));
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.sm { font-size: 1.125rem; }
+.md { font-size: 1.375rem; }
+.lg { font-size: 1.75rem; }

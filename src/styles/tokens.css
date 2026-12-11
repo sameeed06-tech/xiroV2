@@ -59,6 +59,7 @@
     radial-gradient(50% 50% at 90% 10%, rgba(25, 200, 212, 0.18) 0%, transparent 70%);
   --gradient-surface: linear-gradient(180deg, rgba(24, 36, 63, 0.9) 0%, rgba(17, 27, 50, 0.9) 100%);
   --gradient-text: linear-gradient(90deg, var(--color-lavender) 0%, var(--color-cyan) 100%);
+  --gradient-text-aurora: linear-gradient(95deg, #8a7fff 0%, var(--color-cyan) 100%); /* indigo, lightened for 5:1+ on midnight, to cyan */
   --gradient-primary: linear-gradient(135deg, var(--color-indigo) 0%, #5446e8 100%); /* white text 4.9:1 or better */
   --gradient-border: linear-gradient(135deg, rgba(165, 180, 252, 0.55), rgba(25, 200, 212, 0.25) 40%, rgba(165, 180, 252, 0.08));
   /* Hero lighting: indigo key light top-left, cyan rim light top-right, soft floor glow */

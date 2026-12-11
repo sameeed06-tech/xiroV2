@@ -19,22 +19,24 @@ export function Footer() {
     <footer className={styles.footer}>
       <div className={styles.glow} aria-hidden="true" />
       <div className={styles.container}>
-        {/* Support band */}
-        <section className={styles.support} aria-labelledby="footer-support-title">
-          <div>
-            <h2 id="footer-support-title" className={styles.supportTitle}>
-              Questions? Talk to our team.
-            </h2>
-            {/* TODO(business): add support hours and typical reply time once confirmed. */}
-            <p className={styles.supportText}>Reach us on live chat or WhatsApp.</p>
-          </div>
-          <div className={styles.supportActions}>
+        {/* Support CTA panel */}
+        <section className={styles.cta} aria-labelledby="footer-support-title">
+          <div className={styles.ctaGlow} aria-hidden="true" />
+          <p className={styles.ctaBadge}>
+            <MessageCircle size={14} aria-hidden="true" /> Support
+          </p>
+          <h2 id="footer-support-title" className={styles.ctaTitle}>
+            Questions before you start? <span className={styles.gradient}>Talk to our team.</span>
+          </h2>
+          {/* TODO(business): add support hours and typical reply time once confirmed. */}
+          <p className={styles.ctaText}>Message us on live chat or WhatsApp and a member of the team will reply.</p>
+          <div className={styles.ctaActions}>
             <ChatButton className={`${styles.supportBtn} ${styles.chat}`}>
-              <MessageCircle size={18} aria-hidden="true" /> Live chat
+              <MessageCircle size={18} aria-hidden="true" /> Start live chat
             </ChatButton>
             {wa && (
               <a className={`${styles.supportBtn} ${styles.whatsapp}`} href={wa} target="_blank" rel="noopener noreferrer">
-                <WhatsAppGlyph /> WhatsApp
+                <WhatsAppGlyph /> WhatsApp us
               </a>
             )}
           </div>
@@ -43,8 +45,17 @@ export function Footer() {
         <div className={styles.main}>
           <div className={styles.brand}>
             <Logo idPrefix="ftr" size="lg" />
-            {/* TODO(business): confirm the final brand description. */}
-            <p className={styles.description}>Streaming TV for the UK, on the screens you already own.</p>
+            <p className={styles.description}>{siteConfig.brandDescription}</p>
+            <dl className={styles.company}>
+              <div>
+                <dt>Company</dt>
+                <dd className={styles.placeholder}>{siteConfig.legalName}</dd>
+              </div>
+              <div>
+                <dt>Company no.</dt>
+                <dd className={styles.placeholder}>{siteConfig.companyNumber}</dd>
+              </div>
+            </dl>
           </div>
           <div className={styles.columns}>
             {footerNav.map((group) => (
@@ -68,7 +79,7 @@ export function Footer() {
 
         <div className={styles.bottom}>
           <p className={styles.legal}>
-            © {siteConfig.copyrightYear} {siteConfig.name}. <span className={styles.placeholder}>{siteConfig.legalName}</span>
+            © {siteConfig.copyrightYear} {siteConfig.name}. All rights reserved.
           </p>
           {siteConfig.social.length > 0 && (
             <ul role="list" className={styles.social}>
@@ -85,6 +96,9 @@ export function Footer() {
             Back to top <ArrowUp size={16} aria-hidden="true" />
           </a>
         </div>
+      </div>
+      <div className={styles.watermark} aria-hidden="true">
+        XiroTV
       </div>
     </footer>
   );

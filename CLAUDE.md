@@ -136,7 +136,7 @@ src/
     brand/             LogoMark (SVG, needs unique idPrefix), Logo (mark + wordmark)
     layout/            Header, MobileMenu, MobileMenuPanel, NavLink, Footer
     ui/                Button (primary/secondary/outline/ghost), Container, Section, Card, Form
-    illustrations/     original SVG illustrations (ScreenMockup)
+    illustrations/     original SVG illustrations (DeviceShowcase: hero TV + phone, fictional content)
     seo/               JsonLd
     support/           SupportLauncher (Tidio + WhatsApp), ChatButton, chatEvents (openLiveChat)
   lib/                 site.ts (config, nav), routes.ts (sitemap registry), seo.ts (metadata, schema)

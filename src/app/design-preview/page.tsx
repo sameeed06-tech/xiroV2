@@ -501,7 +501,7 @@ export default function DesignPreviewPage() {
             <li>Below 1024px: one menu button opens this sheet; focus is trapped, Escape closes it, page scroll locks.</li>
             <li>Current page is marked with aria-current and a highlighted pill.</li>
             <li>Header and sheet respect notch and home-indicator safe areas.</li>
-            <li>Footer: support band, brand, four link columns, placeholder legal line, back to top.</li>
+            <li>Footer: support CTA panel, brand and company placeholders, Service, Support, Company and Legal columns, copyright, back to top, closing wordmark.</li>
           </ul>
         </div>
       </Section>

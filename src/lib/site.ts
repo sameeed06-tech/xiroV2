@@ -15,6 +15,10 @@ export const siteConfig = {
     "XiroTV is a streaming TV service for the UK. Our new website is in development.",
   // TODO(business): registered company name, number and address once supplied.
   legalName: "[Company legal name to be confirmed]",
+  // TODO(business): company registration number once supplied.
+  companyNumber: "[Company number to be confirmed]",
+  // TODO(business): confirm the final short brand description.
+  brandDescription: "A streaming TV service for the UK. Our new website is in development.",
   copyrightYear: 2026,
   support: {
     // Public values: both appear in the page HTML anyway. Override per environment if needed.
@@ -52,8 +56,7 @@ export const footerNav: { title: string; links: NavItem[] }[] = [
       { label: "Plans", href: "/plans" },
       { label: "Channels", href: "/channels" },
       { label: "TV guide", href: "/tv-guide" },
-      { label: "Catch-up", href: "/features/catch-up" },
-      { label: "Recording", href: "/features/recording" },
+      // TODO(business): add Catch-up and Recording pages once those features are confirmed.
     ],
   },
   {
@@ -61,12 +64,15 @@ export const footerNav: { title: string; links: NavItem[] }[] = [
     links: [
       { label: "Help centre", href: "/help" },
       { label: "Device setup", href: "/devices" },
-      { label: "Contact us", href: "/contact" },
+      { label: "Live chat and WhatsApp", href: "/help#contact" },
     ],
   },
   {
     title: "Company",
-    links: [{ label: "About XiroTV", href: "/about" }],
+    links: [
+      { label: "About XiroTV", href: "/about" },
+      { label: "Contact us", href: "/contact" },
+    ],
   },
   {
     title: "Legal",
